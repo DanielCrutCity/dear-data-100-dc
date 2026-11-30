@@ -1,5 +1,7 @@
 My Dear Data 100 project:
 
+Dear TfL, 
+
 This is a personal data collection and creative coding project, exploring my everyday commute, between Northwood Underground station as well as Farringdon station - my regular commute to university, as well as other locations.
 
 The project records all of the events that shape the experience of travelling through London: I have created a data-logging workflow, using Apple's shortcuts app on my iPhone 17. The purpose of this system is to make recording observations during my commutes, quick and consistent, without having to manually write down every field for each entry - it also provides location information through coordinates, which I can use to map where I was along the Northwood --> Farringdon journey, as well as any other commutes I may have taken during the time period of my research.
