@@ -117,15 +117,15 @@ void addStations() {
   stations.add(new Station("Northwood Hills", 51.60062, -0.40936, 140, 160, 0));
   stations.add(new Station("Pinner", 51.59288, -0.38084, 200, 210, 0));
   stations.add(new Station("North Harrow", 51.58500, -0.36253, 260, 260, 0));
-  stations.add(new Station("Harrow-on-the-Hill", 51.57939, -0.33702, 320, 310, 1));
+  stations.add(new Station("Harrow-on-the-Hill", 51.57939, -0.33702, 320, 310, 0));
   stations.add(new Station("Northwick Park", 51.57865, -0.31816, 400, 310, 1));
   stations.add(new Station("Preston Road", 51.57202, -0.29486, 480, 310, 1));
   stations.add(new Station("Wembley Park", 51.56337, -0.27932, 560, 310, 1));
   stations.add(new Station("Finchley Road", 51.54695, -0.17989, 770, 310, 1));
-  stations.add(new Station("Baker Street", 51.52316, -0.15687, 860, 310, 1));
-  stations.add(new Station("Great Portland St", 51.52375, -0.14392, 925, 310, 1));
+  stations.add(new Station("Baker Street", 51.52316, -0.15687, 860, 310, 4));
+  stations.add(new Station("Great Portland St", 51.52375, -0.14392, 925, 310, 3));
   stations.add(new Station("Euston Square", 51.52565, -0.13502, 990, 310, 1));
-  stations.add(new Station("King's Cross St Pancras", 51.53091, -0.12388, 1060, 310, 1));
+  stations.add(new Station("King's Cross St Pancras", 51.53091, -0.12388, 1060, 310, 3));
   stations.add(new Station("Farringdon", 51.52016, -0.10473, 1120, 360, 2));
   stations.add(new Station("Regent's Park", 51.52344, -0.14713, 860, 360, 2));
   stations.add(new Station("Oxford Circus", 51.51517, -0.14119, 860, 410, 2));
@@ -289,9 +289,15 @@ class Station {
     } else if (labelSide == 1) {
       textAlign(CENTER, TOP);
       text(name, sx(x), sy(y) + 10);
-    } else {
+    } else if (labelSide == 2) {
       textAlign(LEFT, CENTER);
       text(name, sx(x) + 10, sy(y));
+    } else if (labelSide == 3) {
+      textAlign(CENTER, BOTTOM);
+      text(name, sx(x), sy(y) - 10);
+    } else {
+      textAlign(RIGHT, BOTTOM);
+      text(name, sx(x) - 6, sy(y) - 8);
     }
   }
 }
