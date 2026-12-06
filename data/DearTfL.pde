@@ -1,3 +1,4 @@
+// ---------- LISTS & ARRAYS ----------
 ArrayList<Station> stations = new ArrayList<Station>(); // creates an arraylist for stations , resizable list that holds every Station object (grows as the csv loads)
 ArrayList<Event> events = new ArrayList<Event>(); // creates an arraylist for events 
 
@@ -17,6 +18,7 @@ color[] colours = {color(220, 50, 50), color(240, 150, 0), color(40, 60, 140), /
 
 int[] totalSeconds = new int[9]; // creates an array with 9 elements named totalSeconds, this is for each category to have a totalSeconds counter, to see which category most time was spent on during my journeys, as well as individual time consumption.
 
+// -------- HOVER, ZOOM & DRAG SETTINGS ---------
 Event hovered = null; // keeps track of which dot the mouse is currently over, it keeps refreshing for null 
 
 float zoom = 1; // the normal, default zoom size.
@@ -25,6 +27,7 @@ float offsetY = 0; // same, keeps count and record of how far the map has been d
 float mapBottom = 470; // position where the map area ends - this prevents dragging the map from the legend
 float panelTop = 485; // this marks where the text within my legend begins
 
+// --------- SETUP (runs once at the start) --------
 void setup() {
   size(1280, 720); // this sets my window size in pixels (width x height) 
   addStations(); // fills the station list with every station's name and map position, before the events from commute_observations.csv are loaded.
@@ -43,6 +46,7 @@ void setup() {
   println("loaded " + events.size() + " events"); // prints the number of events loaded to the console, just for my peace of mind that each one of my commute_observations data points have been loaded
 }
 
+// -------- DRAW (runs every frame) ---------
 void draw() {
   background(255); // makes the screen white to prevent "smearing", happened a lot during testing
 
@@ -76,6 +80,7 @@ void draw() {
   }
 }
 
+// -------- MOUSE & KEYBOARD CONTROLS --------
 void mouseMoved() { // this runs everytime the mouse moves
   hovered = null; // assumes the mouse is over no dot 
   for (Event e : events) {
@@ -108,6 +113,7 @@ void keyPressed() { // runs everytime a key is pressed and make sure its an actu
   }
 }
 
+// --------- MAP POSITION -> SCREEN POSITION --------
 float sx(float x) {
   return x * zoom + offsetX; // every station line and dot has a fixed position on the map - this function and the one below turn it into where it appears on the screen at  that moment, scaling it by zoom then shifting it by how far the user drags
 }
@@ -116,6 +122,7 @@ float sy(float y) {
   return y * zoom + offsetY; // same as above function but for y 
 }
 
+// --------- STATIONS ---------
 void addStations() { // each line creates one station object, adding it to the stations list
   stations.add(new Station("Northwood", 51.61128, -0.42378, 80, 110, 0));
   stations.add(new Station("Northwood Hills", 51.60062, -0.40936, 140, 160, 0));
@@ -141,6 +148,7 @@ void addStations() { // each line creates one station object, adding it to the s
 // for the code block above: name, latitude, longitude, position on map, y position on map and the label side ( where the name sits next to the dot ) are featured 
 // label side values: 0 = left of the dot, 1 = below, 2 = right, 3 = above, 4 = above-left. These were set per station to stop names overlapping
 
+// --------- DRAWING THE TUBE LINES ---------
 void drawLine(int[] route, color c) { // route is one of the station-number arrays, e.g metropolitan. this line draws one tube line by joining each station to the next one in the route
   stroke(c); //  c is the line's colour e.g metropolitan' line's magenta
   strokeWeight(6);
@@ -151,6 +159,7 @@ void drawLine(int[] route, color c) { // route is one of the station-number arra
   }
 }
 
+// ---------- DISTANCE & OVERLAP HELPERS ---------
 float realDistance(float lat1, float lon1, float lat2, float lon2) { // measures how far apart the two GPS points are, so the code can find which stations an event was closest to
   return dist(lon1 * 0.62, lat1, lon2 * 0.62, lat2); // this was a real hard one to work around: the Earth narrows towards the poles - at London's latitude, one degree of longitude covers only about 0.62 of the ground's distance that one degree of latittude does.
 } // multiplying by 0.62 corrects it as much as possible - this makes it so that east-west and north-south distances compare fairly - makes comparing distances much mroe accurate
@@ -170,6 +179,7 @@ void stackOverlaps() { // nested loop
   }
 }
 
+// ---------- TIME FORMATTING --------
 String timeText(int seconds) { // this turns a number of seconds into readable text,using int division and MOD %
   int h = seconds / 3600; // full hours ( int / int ) 
   int m = (seconds % 3600) / 60; // these are the seconds left after the hours, in minutes (whole minutes since it's integer)
@@ -180,6 +190,7 @@ String timeText(int seconds) { // this turns a number of seconds into readable t
   return m + " min " + s + " s"; // if it doesnt have atleast an hour, it returns minutes and secodns instead
 }
 
+// ---------- BOTTOM PANEL (TITLE, KEY, TOTALS, INSTRUCTIONS) ----------
 void drawTitle() { // draws the three title lines - "Dear TfL" as well as the subtitle
   fill(0); 
   textAlign(LEFT, TOP); // translates x and y given to top-left of the corner 
@@ -267,6 +278,7 @@ void drawInstructions() { // this is the fourth column of the panel - the sketch
   text(info, x, y + 20, 550, height - y - 20); // uses a variation of text() but with a width and height to control how the text looks like and restrict its width and height ( 550 pixels wide) 
 }
 
+// -------- STATION CLASS ----------
 class Station { // classes are blueprints, they describe what every station has and can do. 
   String name; // the label text 
   float lat, lon; // it's real GPS location, used to place events appropriately
@@ -311,6 +323,7 @@ class Station { // classes are blueprints, they describe what every station has 
   }
 }
 
+// -------- EVENT CLASS ----------
 class Event {
   String time;
   float lat, lon;
