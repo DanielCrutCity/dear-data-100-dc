@@ -30,3 +30,18 @@ The shortcut follows a sequence of actions, with each action contributing a diff
 7. The shortcut then combines the information and then is sent to a notes app onto my phone, in a clean format for me to publish into my "commute_observations.csv" file.
 
 During the later stage of my project, involving the processing sketch - I aim to have all of the data displayed along the tube map of the journeys I have taken, and how far along these events have happened: every single event will be represented as shapes / symbols.
+
+## Credits & Inspiration
+
+### 1. TfL tube map
+Reference: https://content.tfl.gov.uk/standard-tube-map.pdf
+
+- **Adapt:** I adapted TfL's tube map, as I saw it as a unique way of representing the data I had collected. I also used TfL's official line colours, e.g. magenta for the Metropolitan line, and applied them in my sketch.
+- **Eliminate:** I removed all of the stations and lines I didn't use and only kept the ones on my route. This simplified my sketch and gave a good level of abstraction. The tube map itself is already a great abstraction, because it isn't 1:1 with a real-world map: it has fewer bends and evenly readable spacing.
+- **Combine:** I combined the tube map with my real GPS data, collected on my iPhone using an Apple Shortcuts sequence. The sketch works out which two stations each event happened between, and places it the same fraction of the way along that stretch of my map.
+- **Put to another use:** The tube map was designed to help people navigate the network. I put it to another use as a canvas for recording what actually happened on my journeys.
+
+### 2. Dear Data (Giorgia Lupi & Stefanie Posavec)
+
+- **Put to another use:** Dear Data used postcards as personal letters between two friends. I put that format to another use by addressing my sketch to TfL ("Dear TfL,"). Instead of sharing personal data with a friend, my data shows the kinds of events a regular commuter faces, e.g. that delays are inevitable, and could help TfL improve by showing which platforms or parts of the line have more issues than others.
+- **Substitute:** Lupi and Posavec logged their Dear Data observations by hand. I substituted that with an Apple Shortcuts sequence on my phone, which recorded each event's time, GPS location, type, impact, duration and description as it happened.
